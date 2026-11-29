@@ -25,9 +25,10 @@ public class Main {
 
                     System.out.println("Your current balance is " + account.balance
                             + "\nHow much would you like to withdraw?");
-                    float amount = sc.nextFloat();
+                    float WithdrawAmount = sc.nextFloat();
+                    sc.nextLine();
 
-                    Command withdrawCommand = new WithdrawCommand(account, amount);
+                    Command withdrawCommand = new WithdrawCommand(account, WithdrawAmount);
                     controller.setCommand(withdrawCommand);
                     controller.executeCommand();
 
@@ -42,7 +43,7 @@ public class Main {
                     ten.setNextHandler(five);
                     five.setNextHandler(one);
 
-                    hundred.handle(account, amount);
+                    hundred.handle(account, WithdrawAmount);
 
                     System.out.println("Your new balance is " + account.balance);
 
@@ -53,9 +54,22 @@ public class Main {
                         break;
                     }
                     // check account total and fire deposit command     *****************
+
+                    System.out.println("Your current balance is " + account.balance
+                            + "\nHow much would you like to deposit?");
+
+                    float DepositAmount = sc.nextFloat();
+                    sc.nextLine();
+
+                    Command despositCommand = new DepositCommand(account, DepositAmount);
+                    controller.setCommand(despositCommand);
+                    controller.executeCommand();
+
+                    System.out.println("Your new balance is " + account.balance);
+
                     break;
                 case "A":
-                    BankAccountFactory accountFactory = new BankAccountFactory();
+                    ObservedBankAccountFactory accountFactory = new ObservedBankAccountFactory();
 
                     System.out.println("Please enter a username:");
                     String username = sc.nextLine();
