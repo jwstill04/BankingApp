@@ -9,5 +9,6 @@ public class DepositCommand implements Command {
 
     public void execute() {
         // deposit amount
+        account.deposit(amount);
     }
 }
