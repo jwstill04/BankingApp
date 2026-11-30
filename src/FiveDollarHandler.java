@@ -6,7 +6,7 @@ public class FiveDollarHandler extends WithdrawalHandler {
         float remaining = amount0 % 5;
 
         if (bills > 0) {
-            System.out.println("Dispensing" + bills + " $5 bills");
+            System.out.println("Dispensing " + bills + " $5 bills");
         }
 
         if (nextHandler != null && remaining > 0) {

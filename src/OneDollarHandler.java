@@ -6,7 +6,7 @@ public class OneDollarHandler extends WithdrawalHandler {
 
 
         if (bills > 0) {
-            System.out.println("Dispensing" + bills + " $1 bills");
+            System.out.println("Dispensing " + bills + " $1 bills");
         }
 
         return true;
