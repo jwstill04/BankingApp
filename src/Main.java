@@ -32,6 +32,15 @@ public class Main {
                     controller.setCommand(withdrawCommand);
                     controller.executeCommand();
 
+                    /*
+                    Creates the cash handlers and connects them to form
+                    the Chain of Responsibility for dispensing withdrawals.
+
+                    Each handler processes its bill denomination and passes
+                    the remaining amount to the next handler in the chain.
+
+                    */
+
                     HundredDollarHandler hundred = new HundredDollarHandler();
                     TwentyDollarHandler twenty = new TwentyDollarHandler();
                     TenDollarHandler ten = new TenDollarHandler();
